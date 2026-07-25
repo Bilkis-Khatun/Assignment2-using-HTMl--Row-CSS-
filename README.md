@@ -26,7 +26,7 @@ This project displays 6 country flags using pure HTML and CSS:
 3. Hover over any flag to see it wave
 
 ## Live Demo
-[Add your GitHub Pages link here]
+Go to: https://github.com/Bilkis-Khatun/Assignment2-using-HTMl--Row-CSS-
 
 ## Author
 [Bilkis Khatun]
