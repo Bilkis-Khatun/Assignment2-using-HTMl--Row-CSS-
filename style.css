@@ -1,0 +1,416 @@
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f0ede8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI',Roboto, system-ui,sans-serif;
+    padding: 2rem 1.5rem;
+}
+
+h2 {
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #1e2b3c;
+    margin-bottom: 0.5rem;
+}
+
+/* ============================================
+   FLAG GRID LAYOUT
+   ============================================ */
+.flag-grid {
+    max-width: 1200px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem 1.8rem;
+    justify-items: center;
+    align-items: start;
+    margin: 1.5rem 0;
+}
+
+/* ============================================
+   FLAG CARD
+   ============================================ */
+.flag-card {
+    background:rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(2px);
+    border-radius: 28px 28px 24px 24px;
+    padding: 1.5rem 0.8rem 1rem 0.8rem;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12),0 6px 12px rgba(0, 0, 0, 0.05);
+    transition:transform 0.2s ease,box-shadow 0.25s ease;
+    width: 100%;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.flag-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 25px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* ============================================
+   FLAG NAME
+   ============================================ */
+.flag-name{
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #1e2b3c;
+    margin-bottom: 0.9rem;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 0.3rem 1.2rem;
+    border-radius: 40px;
+    backdrop-filter: blur(2px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================
+   FLAG CONTAINER 
+   ============================================ */
+.flag {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    background: #ddd;
+    border-radius: 0 8px 8px 0;  /* Only right side rounded */
+    overflow: visible;  /* Pole visible */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    
+    /* Real flag wave effect */
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+}
+
+.flag::before {
+    content:'';
+    position: absolute;
+    left: -6px;
+    top: -8px;
+    width: 6px;
+    height: calc(100% + 16px);
+    background: linear-gradient(to right, #8B7355, #D4A574, #8B7355);
+    border-radius: 3px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+.flag::after {
+    content: '⚪';
+    position: absolute;
+    left: -9px;
+    top: -14px;
+    font-size: 14px;
+    z-index: 11;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Hover effect - flag will wave when hovered */
+.flag-card:hover .flag {
+    animation: flagWave 2s ease-in-out infinite;
+}
+
+/* ===== HOVER EFFECT ===== */
+.flag-card:hover .flag {
+    animation: flagWave 1.5s ease-in-out infinite;
+}
+
+/* Different speed for each flag on hover */
+.flag-card:hover .flag-bangladesh { animation-duration: 1.8s; }
+.flag-card:hover .flag-scotland   { animation-duration: 2.2s; }
+.flag-card:hover .flag-turkey     { animation-duration: 1.6s; }
+.flag-card:hover .flag-palestine  { animation-duration: 2.0s; }
+.flag-card:hover .flag-norway     { animation-duration: 1.9s; }
+.flag-card:hover .flag-brazil     { animation-duration: 2.4s; }
+
+/* ===== WAVE KEYFRAMES ===== */
+@keyframes flagWave {
+    0% { 
+        transform: perspective(400px) rotateY(0deg) skewX(0deg);
+    }
+    20% { 
+        transform: perspective(400px) rotateY(8deg) skewX(3deg);
+    }
+    40% { 
+        transform: perspective(400px) rotateY(-6deg) skewX(-2deg);
+    }
+    60% { 
+        transform: perspective(400px) rotateY(10deg) skewX(4deg);
+    }
+    80% { 
+        transform: perspective(400px) rotateY(-8deg) skewX(-3deg);
+    }
+    100% { 
+        transform: perspective(400px) rotateY(0deg) skewX(0deg);
+    }
+}
+
+.flag > * {
+    position: absolute;
+}
+
+/* ============================================
+   1. BANGLADESH FLAG
+   ============================================ */
+.flag-bangladesh {
+    background: #006a4e;
+}
+
+.flag-bangladesh .red-circle {
+    width: 50%;
+    aspect-ratio: 1/1;
+    background: #f42a41;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.1);
+}
+
+/* ============================================
+   2. SCOTLAND FLAG
+   ============================================ */
+.flag-scotland {
+    background: #0065bd;
+    overflow: hidden;
+}
+
+.flag-scotland .saltire {
+    position: absolute;
+    background: white;
+    width: 100%;
+    height: 18%;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.flag-scotland .saltire:nth-of-type(2) {
+    transform: translateY(-50%) rotate(-45deg);
+}
+
+/* ============================================
+   3. TURKEY FLAG
+   ============================================ */
+.flag-turkey {
+    background: #e30a17;
+}
+
+.flag-turkey .crescent {
+    position: absolute;
+    width: 40%;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    background: white;
+    top: 50%;
+    left: 30%;
+    transform: translate(-10%, -50%);
+    box-shadow: -12px 0 0 0 #e30a17;
+    clip-path: inset(0 0 0 20%);
+}
+
+.flag-turkey .star {
+    position: absolute;
+    width: 22%;
+    aspect-ratio: 1/1;
+    background: white;
+    top: 42%;
+    left: 55%;
+    transform: translate(-50%, -50%) rotate(18deg);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+/* ============================================
+   4. PALESTINE FLAG
+   ============================================ */
+.flag-palestine {
+    background: #000;
+}
+
+.flag-palestine .stripe {
+    height: 33.33%;
+    width: 100%;
+    top: 0;
+    left: 0;
+}
+
+.flag-palestine .stripe-white {
+    background: white;
+    top: 33.33%;
+}
+
+.flag-palestine .stripe-green {
+    background: #009736;
+    top: 66.66%;
+}
+
+.flag-palestine .red-triangle-clip {
+    position: absolute;
+    width: 45%;
+    height: 100%;
+    background: #ce1126;
+    top: 0;
+    left: 0;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* ============================================
+   5. NORWAY FLAG
+   ============================================ */
+.flag-norway {
+    background: #ef2b2d;
+}
+
+.flag-norway .cross-white {
+    background: white;
+}
+
+.flag-norway .cross-white-vertical {
+    width: 18%;
+    height: 100%;
+    left: 35%;
+    top: 0;
+}
+
+.flag-norway .cross-white-horizontal {
+    width: 100%;
+    height: 18%;
+    top: 41%;
+    left: 0;
+}
+
+.flag-norway .cross-blue {
+    background: #002664;
+}
+
+.flag-norway .cross-blue-vertical {
+    width: 10%;
+    height: 100%;
+    left: 39%;
+    top: 0;
+}
+
+.flag-norway .cross-blue-horizontal {
+    width: 100%;
+    height: 10%;
+    top: 45%;
+    left: 0;
+}
+
+/* ============================================
+   6. BRAZIL FLAG
+   ============================================ */
+.flag-brazil {
+    background: #009739;
+}
+
+.flag-brazil .rhombus {
+    position: absolute;
+    width: 60%;
+    height: 68%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: #fedb00;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.flag-brazil .blue-circle {
+    width: 40%;
+    aspect-ratio: 1/1;
+    background: #012169;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flag-brazil .white-band {
+    position: absolute;
+    width: 56%;
+    height: 12%;
+    background: white;
+    top: 48%;
+    left: 22%;
+    transform: rotate(-8deg);
+    border-radius: 40px 40px 8px 8px;
+    opacity: 0.9;
+}
+
+.flag-brazil .tiny-stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    background: 
+        radial-gradient(circle at 20% 30%, white 1.5px, transparent 2px),
+        radial-gradient(circle at 70% 20%, white 1.5px, transparent 2px),
+        radial-gradient(circle at 80% 70%, white 1.5px, transparent 2px),
+        radial-gradient(circle at 30% 80%, white 1.5px, transparent 2px),
+        radial-gradient(circle at 45% 55%, white 1.5px, transparent 2px);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    opacity: 0.25;
+}
+
+.flag-brazil .star-text {
+    position: absolute;
+    font-size: 1.2rem;
+    color: white;
+    letter-spacing: 6px;
+    top: 33%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: 400;
+    text-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+    white-space: nowrap;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer-note {
+    margin-top: 2.5rem;
+    color: #3a3f4b;
+    font-size: 0.9rem;
+    background: white;
+    padding: 0.5rem 2rem;
+    border-radius: 40px;
+    border: 1px solid #ddd;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 680px) {
+    .flag-grid {
+        gap: 1.2rem;
+    }
+    .flag-card {
+        max-width: 280px;
+    }
+}
+
+@media (max-width: 420px) {
+    .flag-card {
+        max-width: 240px;
+    }
+}
